@@ -21,7 +21,7 @@ function M.addAllItems()
         local item = data[i]
         local funcName = 'clickItem'..i
 
-        r.currentMD = r.currentMD..('\\btn{x}{%s} %s'):format(funcName, item)
+        r.currentMD = r.currentMD..('\\btn{x}{%s} %s\n'):format(funcName, item)
         M[funcName] = function() M.pressButton(i) end
     end
 end
