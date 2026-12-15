@@ -9,6 +9,7 @@ local files = {
     'renderer.lua',
     'network.lua',
     'editor.lua',
+    'data.lua',
 
     'pages/example/index.ccmd',
     'pages/example/script.lua',
