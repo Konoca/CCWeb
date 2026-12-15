@@ -44,9 +44,10 @@ function M.saveData(key, data)
     end
 
     local filePath = M.getFilePath(key)
+    local serialData = textutils.serialize(contents)
 
     local file = fs.open(filePath, 'w')
-    file.write(data)
+    file.write(serialdata)
     file.close()
 end
 

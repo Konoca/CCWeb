@@ -28,26 +28,25 @@ end
 
 function M.pressButton(idx)
     table.remove(data, idx)
-    d.saveData(data, M.dataKey)
+    d.saveData(M.dataKey, data)
+    M.resetScreen()
+end
+
+function M.addNewItem()
+    table.insert(data, M.newItem)
+    d.saveData(M.dataKey, data)
     M.resetScreen()
 end
 
 function M.resetScreen()
     M.newItem = ''
     r.currentMD = 'TODO\n'
-    r.currentMD = r.currentMD..'\\input{newItem}{addnewItem}{}\n\n'
+    r.currentMD = r.currentMD..'\\input{newItem}{addNewItem}{placeholder=Add new item}\n\n'
     M.addAllItems()
 end
 
-function M.addNewItem()
-    table.insert(data, M.newItem)
-    M.resetScreen()
-end
-
-function M.onLoad()
-    p.handleInit('white', 'black')
-    M.resetScreen()
-end
+p.handleInit('white', 'black')
+M.resetScreen()
 
 p.script = M
 r.main()
