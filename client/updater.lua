@@ -9,10 +9,13 @@ local files = {
     'renderer.lua',
     'network.lua',
     'editor.lua',
+
     'pages/example/index.ccmd',
     'pages/example/script.lua',
     'pages/template/index.ccmd',
     'pages/template/script.lua',
+
+    'apps/todo.lua',
 }
 
 local function fileExists(filePath)
@@ -31,6 +34,11 @@ end
 if not fs.exists('pages') then
     fs.makeDir('pages/example')
     fs.makeDir('pages/template')
+end
+
+if not fs.exists('apps') then
+    fs.makeDir('apps')
+    fs.makeDir('apps/data')
 end
 
 for _, file in pairs(files) do
