@@ -1,10 +1,10 @@
-local c = require('../config')
+local c = require('config')
 c['HIDE_BROWSER'] = true
 
-local r = require('../renderer')
-local p = require('../parser')
+local r = require('renderer')
+local p = require('parser')
 
-local d = require('../data')
+local d = require('data')
 
 r.currentPage = 'todo'
 r.currentMD = ''
