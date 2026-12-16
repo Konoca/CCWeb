@@ -1,6 +1,6 @@
 local M = {}
 
-local storage = peripheral.find('nbtStorage')
+local storage = peripheral.find('nbt_storage')
 
 
 function M.getFilePath(key)
