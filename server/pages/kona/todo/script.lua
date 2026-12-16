@@ -8,7 +8,7 @@ local d = require('data')
 M.dataKey = 'todo'
 M.newItem = ''
 local data = d.loadData(M.dataKey)
-local startingMD = r.currentMD
+local initialMD = ''
 
 function M.pressButton(idx)
     table.remove(data, idx)
@@ -23,6 +23,7 @@ end
 
 -- only runs once, runs when user opens page
 function M.OnLoad()
+    initialMD = r.currentMD
 end
 
 -- runs every time before page is (re)rendered
