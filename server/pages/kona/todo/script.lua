@@ -6,6 +6,7 @@ local c = require('config')
 local d = require('data')
 
 M.dataKey = 'todo'
+M.newItem = ''
 local data = d.loadData(M.dataKey)
 
 function M.addAllItems()
@@ -26,6 +27,7 @@ end
 function M.addNewItem()
     table.insert(data, M.newItem)
     d.saveData(M.dataKey, data)
+    M.newItem = ''
 end
 
 -- only runs once, runs when user opens page
@@ -34,6 +36,7 @@ end
 
 -- runs every time before page is (re)rendered
 function M.PreRender()
+    M.newItem = ''
     M.addAllItems()
 end
 
