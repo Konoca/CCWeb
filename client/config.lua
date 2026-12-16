@@ -5,4 +5,5 @@ return {
     ['PROTOCOL'] = 'cctp',
     ['DEFAULT_PAGE'] = 'home',
     ['HIDE_BROWSER'] = false,
+    ['AUTOSTART'] = true,
 }

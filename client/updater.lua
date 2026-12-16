@@ -16,7 +16,8 @@ local files = {
     'pages/template/index.ccmd',
     'pages/template/script.lua',
 
-    'apps/todo.lua',
+    '/startup/00_ccweb_updater.lua',
+    '/startup/01_ccweb_autostart.lua',
 }
 
 local function fileExists(filePath)
@@ -37,9 +38,8 @@ if not fs.exists('pages') then
     fs.makeDir('pages/template')
 end
 
-if not fs.exists('apps') then
-    fs.makeDir('apps')
-    fs.makeDir('apps/data')
+if not fs.exists('data') then
+    fs.makeDir('data')
 end
 
 for _, file in pairs(files) do

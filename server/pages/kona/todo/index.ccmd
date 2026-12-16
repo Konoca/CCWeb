@@ -1,0 +1,4 @@
+\init{white}{black}
+TODO
+\input{newItem}{addNewItem}{placeholder=Add new item}
+

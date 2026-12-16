@@ -4,7 +4,7 @@ local storage = peripheral.find('nbtStorage')
 
 
 function M.getFilePath(key)
-    return 'apps/data/'..key..'.data'
+    return '/data/'..key..'.data'
 end
 
 function M.loadData(key)
