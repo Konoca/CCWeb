@@ -7,7 +7,7 @@ local d = require('data')
 
 M.dataKey = 'todo'
 M.newItem = ''
-local data = d.loadData(M.dataKey)
+local data = {}
 local initialMD = ''
 
 function M.pressButton(idx)
@@ -24,6 +24,11 @@ end
 -- only runs once, runs when user opens page
 function M.OnLoad()
     initialMD = r.currentMD
+    data = d.loadData(M.dataKey)
+
+    if data == nil then
+        data = {}
+    end
 end
 
 -- runs every time before page is (re)rendered
