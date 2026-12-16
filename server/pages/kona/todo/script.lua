@@ -6,11 +6,11 @@ local c = require('config')
 local d = require('data')
 
 M.dataKey = 'todo'
-M.data = d.loadData(M.dataKey)
+local data = d.loadData(M.dataKey)
 
 function M.addAllItems()
-    for i = 1, #M.data do
-        local item = M.data[i]
+    for i = 1, #data do
+        local item = data[i]
         local funcName = 'clickItem'..i
 
         r.currentMD = r.currentMD..('\\btn{x}{%s} %s\n'):format(funcName, item)
@@ -19,14 +19,14 @@ function M.addAllItems()
 end
 
 function M.pressButton(idx)
-    table.remove(M.data, idx)
+    table.remove(data, idx)
     d.saveData(M.dataKey, data)
     M.resetScreen()
 end
 
 function M.addNewItem()
-    table.insert(M.data, M.newItem)
-    d.saveData(M.dataKey, M.data)
+    table.insert(data, M.newItem)
+    d.saveData(M.dataKey, data)
     M.resetScreen()
 end
 
