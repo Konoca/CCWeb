@@ -28,4 +28,5 @@ if AUTOSTART == nil or not AUTOSTART then
     return
 end
 
+shell.setDir('/')
 require('web')
