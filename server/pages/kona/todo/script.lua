@@ -33,7 +33,6 @@ end
 
 -- runs every time before page is (re)rendered
 function M.PreRender()
-    M.newItem = ''
     r.currentMD = initialMD
 
     for i = 1, #data do
