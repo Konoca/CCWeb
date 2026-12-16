@@ -8,16 +8,7 @@ local d = require('data')
 M.dataKey = 'todo'
 M.newItem = ''
 local data = d.loadData(M.dataKey)
-
-function M.addAllItems()
-    for i = 1, #data do
-        local item = data[i]
-        local funcName = 'clickItem'..i
-
-        r.currentMD = r.currentMD..('\\btn{x}{%s} %s\n'):format(funcName, item)
-        M[funcName] = function() M.pressButton(i) end
-    end
-end
+local startingMD = r.currentMD
 
 function M.pressButton(idx)
     table.remove(data, idx)
@@ -37,7 +28,15 @@ end
 -- runs every time before page is (re)rendered
 function M.PreRender()
     M.newItem = ''
-    M.addAllItems()
+    r.currentMD = startingMD
+
+    for i = 1, #data do
+        local item = data[i]
+        local funcName = 'clickItem'..i
+
+        r.currentMD = r.currentMD..('\\btn{x}{%s} %s\n'):format(funcName, item)
+        M[funcName] = function() M.pressButton(i) end
+    end
 end
 
 -- runs every time after page is (re)rendered
