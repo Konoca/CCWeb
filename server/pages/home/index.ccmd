@@ -5,6 +5,7 @@ Open the \btn{Editor}{openEditor} to get started!
 
 -- \t{Kona}{purple}
 \btn{Storage Interface Setup Tutorial}{navStorageTutorial}
+\btn{TODO App}{navTodo}
 
 -- \t{The Oasis}{green}
 \btn{The HoneyBee Oasis Cafe}{navOasisCafe}

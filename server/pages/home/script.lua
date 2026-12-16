@@ -40,6 +40,10 @@ function M.navBank()
     nav('bank/client')
 end
 
+function M.navTodo()
+    nav('kona/todo')
+end
+
 function M.openEditor()
     multishell.setTitle(multishell.getCurrent(), 'Browser')
     local id = shell.openTab('editor')
