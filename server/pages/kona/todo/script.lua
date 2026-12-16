@@ -21,13 +21,11 @@ end
 function M.pressButton(idx)
     table.remove(data, idx)
     d.saveData(M.dataKey, data)
-    M.resetScreen()
 end
 
 function M.addNewItem()
     table.insert(data, M.newItem)
     d.saveData(M.dataKey, data)
-    M.resetScreen()
 end
 
 -- only runs once, runs when user opens page
