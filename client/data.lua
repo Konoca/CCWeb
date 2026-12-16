@@ -9,7 +9,7 @@ end
 
 function M.loadData(key)
     if storage ~= nil then
-        local nbt = storage.read()
+        local nbt = storage.load()
         return nbt[key]
     end
 
@@ -37,9 +37,9 @@ end
 
 function M.saveData(key, data)
     if storage ~= nil then
-        local nbt = storage.read()
+        local nbt = storage.load()
         nbt[key] = data
-        storage.writeTable(nbt)
+        storage.save(nbt)
         return
     end
 
