@@ -10,7 +10,7 @@ M.data = d.loadData(M.dataKey)
 
 function M.addAllItems()
     for i = 1, #M.data do
-        local item = data[i]
+        local item = M.data[i]
         local funcName = 'clickItem'..i
 
         r.currentMD = r.currentMD..('\\btn{x}{%s} %s\n'):format(funcName, item)
