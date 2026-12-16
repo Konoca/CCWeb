@@ -3,6 +3,7 @@ local M = {}
 local p = require('parser')
 local r = require('renderer')
 local c = require('config')
+local d = require('data')
 
 M.dataKey = 'todo'
 M.data = d.loadData(M.dataKey)
